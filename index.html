@@ -344,7 +344,7 @@ function renderAll(){
  $("reportAverage").textContent=money(records.sales.length?revenue/records.sales.length:0);
  $("reportConversion").textContent=(l?Math.round(records.sales.length/l*100):0)+"%";
  renderChart("chart",records.sales);
- renderChart(""reportChart",records.sales);
+ renderChart("reportChart",records.sales);
 
  // Recent activities
  const recent=records.activities
