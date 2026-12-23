@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>Alislamiah Sales - Sign in</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Tahoma,Arial}
+body{min-height:100vh;background:#071225;color:white;display:grid;place-items:center;padding:20px}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 15% 15%,#0878e844,transparent 35%),radial-gradient(circle at 85% 80%,#00b8ff22,transparent 35%)}
+.card{position:relative;width:100%;max-width:420px;background:#101e34;border:1px solid #263b57;border-radius:22px;padding:32px;box-shadow:0 25px 70px #0008}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:30px}
+.logo{width:53px;height:53px;border-radius:15px;background:linear-gradient(135deg,#0878e8,#00b9ef);display:grid;place-items:center;font-size:23px;font-weight:800}
+.brand h2{font-size:20px}.brand p{font-size:12px;color:#90a8c5;margin-top:4px}
+h1{font-size:25px;margin-bottom:8px}
+.sub{color:#91a7c3;font-size:14px;margin-bottom:26px}
+label{display:block;color:#b7c9df;font-size:13px;margin:15px 0 8px}
+input{width:100%;padding:14px;background:#09172a;border:1px solid #304765;border-radius:11px;color:white;outline:none;font-size:15px}
+input:focus{border-color:#168dff}
+button{width:100%;padding:14px;border:0;border-radius:11px;margin-top:15px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:linear-gradient(100deg,#0878e8,#00a9ed);color:white}
+.secondary{background:#182a41;color:white;border:1px solid #354d69}
+button:disabled{opacity:.5;cursor:wait}
+.sep{display:flex;align-items:center;gap:12px;color:#7189a8;font-size:12px;margin:20px 0}
+.sep:before,.sep:after{content:"";height:1px;background:#30445d;flex:1}
+.msg{min-height:24px;margin-top:15px;font-size:13px;color:#ff7777;line-height:1.6}
+.msg.ok{color:#5ee6a0}
+.bottom{text-align:center;color:#91a7c3;font-size:13px;margin-top:22px}
+a{color:#32aaff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="card">
+  <div class="brand">
+    <div class="logo">AS</div>
+    <div>
+      <h2>Alislamiah Sales</h2>
+      <p>Customer Relationship Management</p>
+    </div>
+  </div>
+
+  <h1>مرحباً بعودتك</h1>
+  <p class="sub">سجّل الدخول للوصول إلى مساحة إدارة المبيعات.</p>
+
+  <form id="loginForm">
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="email" placeholder="example@email.com" required>
+    <label for="password">كلمة المرور</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+    <button class="primary" id="loginBtn">تسجيل الدخول</button>
+  </form>
+
+  <div class="sep">أو تابع باستخدام</div>
+  <button class="secondary" id="githubBtn">Continue with GitHub</button>
+
+  <div class="msg" id="msg" role="status"></div>
+  <div class="bottom">
+    ليس لديك حساب؟
+    <a href="https://Alislamiah.github.io/Alislamiah-AI/signup">إنشاء حساب جديد</a>
+  </div>
+</div>
+
+<script type="module">
+import {initializeApp,getApps}
+ from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signInWithEmailAndPassword,
+ signInWithPopup,GithubAuthProvider
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+ authDomain:"alislamiah-ai-34202.firebaseapp.com",
+ projectId:"alislamiah-ai-34202",
+ storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+ messagingSenderId:"683051452829",
+ appId:"1:683051452829:web:e96e40422c7f31e563c774",
+ measurementId:"G-LFQLND010S"
+};
+
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const github=new GithubAuthProvider();
+
+const $=id=>document.getElementById(id);
+const msg=$("msg");
+let busy=false;
+
+function message(t,ok=false){
+ msg.textContent=t;
+ msg.className=ok?"msg ok":"msg";
+}
+
+function setBusy(v){
+ busy=v;
+ $("loginBtn").disabled=v;
+ $("githubBtn").disabled=v;
+}
+
+onAuthStateChanged(auth,user=>{
+ if(user && !busy){
+  location.replace("index.html");
+ }
+});
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(busy)return;
+
+ const email=$("email").value.trim().toLowerCase();
+ const password=$("password").value;
+ if(!email||!password)return;
+
+ setBusy(true);
+ message("جارٍ تسجيل الدخول...");
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  location.replace("index.html");
+ }catch(e){
+  const errors={
+   "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة",
+   "auth/user-not-found":"الحساب غير موجود",
+   "auth/wrong-password":"كلمة المرور غير صحيحة",
+   "auth/too-many-requests":"محاولات كثيرة، حاول لاحقاً",
+   "auth/network-request-failed":"تحقق من اتصال الإنترنت"
+  };
+  message(errors[e.code]||"تعذر تسجيل الدخول: "+e.message);
+  setBusy(false);
+ }
+});
+
+$("githubBtn").onclick=async()=>{
+ if(busy)return;
+ setBusy(true);
+ message("جارٍ الاتصال بـ GitHub...");
+ try{
+  await signInWithPopup(auth,github);
+  location.replace("index.html");
+ }catch(e){
+  message(e.code==="auth/popup-closed-by-user"
+   ?"تم إغلاق نافذة تسجيل الدخول"
+   :"تعذر تسجيل الدخول عبر GitHub: "+e.message);
+  setBusy(false);
+ }
+};
+</script>
+</body>
+</html>
