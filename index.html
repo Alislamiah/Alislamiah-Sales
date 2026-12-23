@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>Alislamiah Sales</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Tahoma,Arial}
+:root{--bg:#f4f6fa;--nav:#fff;--blue:#0878e8;--dark:#172b4d;--muted:#718096;--line:#e4eaf2}
+body{background:var(--bg);color:#172b4d;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:18px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;min-width:235px;font-weight:750;font-size:19px}
+.brandicon{width:37px;height:37px;border-radius:10px;background:linear-gradient(135deg,#0878e8,#00b9ef);color:white;display:grid;place-items:center;font-size:15px}
+.topsearch{flex:1;max-width:550px}
+.topsearch input{width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;outline:none}
+.topright{margin-left:auto;display:flex;align-items:center;gap:15px}
+.avatar{width:35px;height:35px;border-radius:50%;background:#dcecff;color:#0878e8;display:grid;place-items:center;font-weight:bold}
+.userinfo{font-size:12px;color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 64px)}
+.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:20px 12px;flex-shrink:0}
+.navtitle{font-size:11px;color:#94a3b8;padding:12px 13px 8px;text-transform:uppercase;letter-spacing:1px}
+.nav{width:100%;border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:7px;color:#52647d;display:flex;align-items:center;gap:12px;font-size:14px;margin:2px 0}
+.nav:hover,.nav.active{background:#eaf3ff;color:#0878e8;font-weight:650}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:35px;border-top:1px solid var(--line);padding-top:12px}
+.main{flex:1;min-width:0;padding:27px 30px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+.heading h1{font-size:25px;font-weight:650}
+.heading p{font-size:13px;color:var(--muted);margin-top:6px}
+.primary{border:0;background:#0878e8;color:white;padding:11px 17px;border-radius:7px;font-weight:650}
+.primary:hover{background:#0566ca}
+.secondary{border:1px solid var(--line);background:#fff;color:#34445c;padding:10px 14px;border-radius:7px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:19px}
+.stathead{display:flex;justify-content:space-between;align-items:center;color:#64748b;font-size:13px}
+.staticon{width:36px;height:36px;border-radius:9px;background:#eaf3ff;color:#0878e8;display:grid;place-items:center;font-size:19px}
+.statnum{font-size:27px;font-weight:700;margin-top:15px;color:#172b4d}
+.statfoot{font-size:11px;color:#8492a6;margin-top:6px}
+.panels{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:18px;margin-bottom:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.panelhead h3{font-size:15px}
+.panelhead span{font-size:12px;color:#718096}
+.chart{height:190px;display:flex;align-items:end;justify-content:space-around;gap:12px;border-bottom:1px solid var(--line);padding:10px 5px 0}
+.barwrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
+.bar{width:min(35px,75%);background:linear-gradient(180deg,#38a5ff,#0878e8);border-radius:5px 5px 0 0;min-height:3px}
+.barlabel{font-size:11px;color:#8795a8;margin-bottom:9px}
+.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #edf1f6}
+.activity:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:50%;background:#1689ee;margin-top:5px;flex-shrink:0}
+.activity strong{font-size:13px;display:block}
+.activity small{font-size:11px;color:#8a99ac;display:block;margin-top:5px}
+.tablepanel{background:white;border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:550px;text-align:left}
+th{font-size:12px;color:#8492a6;font-weight:600;padding:14px 10px;border-bottom:1px solid var(--line)}
+td{font-size:13px;padding:14px 10px;border-bottom:1px solid #edf1f6}
+tr:last-child td{border:0}
+.status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:11px;background:#e9f8ef;color:#16834c}
+.empty{text-align:center;padding:35px;color:#94a3b8;font-size:13px}
+.page{display:none}.page.active{display:block}
+.toolbar{display:flex;gap:10px;margin-bottom:17px;flex-wrap:wrap}
+.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:7px;background:#fff;min-width:160px;outline:none}
+.mobilemenu{display:none;border:0;background:none;font-size:23px}
+.overlay{display:none;position:fixed;inset:0;background:#0006;z-index:30;justify-content:center;align-items:center;padding:15px}
+.overlay.show{display:flex}
+.modal{background:white;width:100%;max-width:440px;border-radius:13px;padding:24px;box-shadow:0 20px 70px #0003}
+.modal h2{font-size:19px;margin-bottom:18px}
+.modal label{display:block;font-size:12px;color:#63738a;margin:13px 0 6px}
+.modal input,.modal select{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;outline:none}
+.modalactions{display:flex;gap:10px;margin-top:20px}
+.modalactions button{flex:1}
+.message{font-size:12px;color:#d34b4b;margin-top:12px;min-height:18px}
+.toast{position:fixed;bottom:20px;right:20px;background:#152b46;color:#fff;padding:13px 20px;border-radius:8px;display:none;z-index:50;font-size:13px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}}
+@media(max-width:680px){
+ .topbar{padding:0 12px}.brand{min-width:0;font-size:16px}.topsearch{display:none}
+ .mobilemenu{display:block}.sidebar{position:fixed;z-index:20;top:64px;bottom:0;left:0;transform:translateX(-100%);transition:.2s;box-shadow:5px 0 20px #0001}
+ .sidebar.open{transform:translateX(0)}
+ .main{padding:20px 13px}.heading h1{font-size:22px}
+ .stats{gap:10px}.stat{padding:13px}.statnum{font-size:23px}
+ .topright .userinfo{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <button class="mobilemenu" id="menuBtn">☰</button>
+ <div class="brand"><div class="brandicon">AS</div>Alislamiah Sales</div>
+ <div class="topsearch"><input id="globalSearch" placeholder="Search customers, leads, sales..."></div>
+ <div class="topright">
+  <span style="font-size:20px">♧</span>
+  <div class="userinfo" id="userEmail">Loading...</div>
+  <div class="avatar" id="avatar">A</div>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="navtitle">WORKSPACE</div>
+ <button class="nav active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+ <div class="navtitle">SALES</div>
+ <button class="nav" data-page="customers"><span class="ico">♙</span> Customers</button>
+ <button class="nav" data-page="leads"><span class="ico">♧</span> Leads</button>
+ <button class="nav" data-page="opportunities"><span class="ico">◎</span> Opportunities</button>
+ <button class="nav" data-page="sales"><span class="ico">▤</span> Sales</button>
+ <div class="navtitle">PRODUCTIVITY</div>
+ <button class="nav" data-page="activities"><span class="ico">◷</span> Activities</button>
+ <div class="navtitle">ANALYTICS</div>
+ <button class="nav" data-page="reports"><span class="ico">▥</span> Reports</button>
+ <div class="sidebar-bottom">
+  <button class="nav" data-page="settings"><span class="ico">⚙</span> Settings</button>
+  <button class="nav" id="logoutBtn"><span class="ico">↪</span> Sign out</button>
+ </div>
+</aside>
+
+<main class="main">
+
+<section class="page active" id="page-dashboard">
+ <div class="heading">
+  <div><h1>Sales Dashboard</h1><p>Welcome to your sales workspace.</p></div>
+  <button class="primary" id="quickAdd">＋ New Record</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stathead">Total Customers <span class="staticon">♙</span></div><div class="statnum" id="statCustomers">0</div><div class="statfoot">Registered customers</div></div>
+  <div class="stat"><div class="stathead">Active Leads <span class="staticon">♧</span></div><div class="statnum" id="statLeads">0</div><div class="statfoot">Potential customers</div></div>
+  <div class="stat"><div class="stathead">Opportunities <span class="staticon">◎</span></div><div class="statnum" id="statOpp">0</div><div class="statfoot">Open opportunities</div></div>
+  <div class="stat"><div class="stathead">Sales Revenue <span class="staticon">↗</span></div><div class="statnum" id="statRevenue">0</div><div class="statfoot">Recorded sales value</div></div>
+ </div>
+ <div class="panels">
+  <div class="panel">
+   <div class="panelhead"><h3>Sales Overview</h3><span>Recorded sales by month</span></div>
+   <div class="chart" id="chart">
+    <div class="empty">Loading chart...</div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panelhead"><h3>Recent Activities</h3><span>Latest records</span></div>
+   <div id="recentActivities"><div class="empty">No activities yet</div></div>
+  </div>
+ </div>
+ <div class="tablepanel">
+  <div class="panelhead"><h3>Recent Customers</h3><button class="secondary" data-goto="customers">View all</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Phone</th></tr></thead><tbody id="recentCustomers"></tbody></table></div>
+ </div>
+</section>
+
+<section class="page" id="page-customers">
+ <div class="heading"><div><h1>Customers</h1><p>Manage your customer relationships.</p></div><button class="primary" data-add="customers">＋ Add Customer</button></div>
+ <div class="toolbar"><input id="filter-customers" placeholder="Search customers..."></div>
+ <div class="tablepanel"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="table-customers"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-leads">
+ <div class="heading"><div><h1>Leads</h1><p>Track and qualify potential customers.</p></div><button class="primary" data-add="leads">＋ Add Lead</button></div>
+ <div class="toolbar"><input id="filter-leads" placeholder="Search leads..."></div>
+ <div class="tablepanel"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Source</th><th>Status</th><th>Actions</th></tr></thead><tbody id="table-leads"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-opportunities">
+ <div class="heading"><div><h1>Opportunities</h1><p>Manage your potential deals and pipeline.</p></div><button class="primary" data-add="opportunities">＋ New Opportunity</button></div>
+ <div class="toolbar"><input id="filter-opportunities" placeholder="Search opportunities..."></div>
+ <div class="tablepanel"><div class="tablewrap"><table><thead><tr><th>Opportunity</th><th>Customer</th><th>Value</th><th>Stage</th><th>Actions</th></tr></thead><tbody id="table-opportunities"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-sales">
+ <div class="heading"><div><h1>Sales</h1><p>Track completed sales and revenue.</p></div><button class="primary" data-add="sales">＋ Record Sale</button></div>
+ <div class="toolbar"><input id="filter-sales" placeholder="Search sales..."></div>
+ <div class="tablepanel"><div class="tablewrap"><table><thead><tr><th>Sale</th><th>Customer</th><th>Amount</th><th>Date</th><th>Actions</th></tr></thead><tbody id="table-sales"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-activities">
+ <div class="heading"><div><h1>Activities</h1><p>Keep track of your tasks and follow-ups.</p></div><button class="primary" data-add="activities">＋ New Activity</button></div>
+ <div class="toolbar"><input id="filter-activities" placeholder="Search activities..."></div>
+ <div class="tablepanel"><div class="tablewrap"><table><thead><tr><th>Title</th><th>Type</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="table-activities"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="heading"><div><h1>Reports & Analytics</h1><p>Your business performance at a glance.</p></div></div>
+ <div class="stats">
+  <div class="stat"><div class="stathead">Total Revenue</div><div class="statnum" id="reportRevenue">0</div></div>
+  <div class="stat"><div class="stathead">Average Sale</div><div class="statnum" id="reportAverage">0</div></div>
+  <div class="stat"><div class="stathead">Total Deals</div><div class="statnum" id="reportDeals">0</div></div>
+  <div class="stat"><div class="stathead">Conversion</div><div class="statnum" id="reportConversion">0%</div></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>Sales Performance</h3></div><div id="reportChart" class="chart"></div></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="heading"><div><h1>Settings</h1><p>Account information and application settings.</p></div></div>
+ <div class="panel" style="max-width:650px">
+  <h3 style="margin-bottom:18px">Account Information</h3>
+  <p style="font-size:13px;color:#718096;margin-bottom:10px">Name: <strong id="settingName"></strong></p>
+  <p style="font-size:13px;color:#718096;margin-bottom:10px">Email: <strong id="settingEmail"></strong></p>
+  <p style="font-size:13px;color:#718096;margin-bottom:10px">User ID: <strong id="settingUid" style="word-break:break-all"></strong></p>
+  <button class="secondary" id="settingsLogout">Sign out</button>
+ </div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="overlay" id="modal">
+ <div class="modal">
+  <h2 id="modalTitle">New Record</h2>
+  <form id="recordForm">
+   <div id="formFields"></div>
+   <div class="message" id="formMessage"></div>
+   <div class="modalactions">
+    <button type="button" class="secondary" id="cancelModal">Cancel</button>
+    <button type="submit" class="primary" id="saveRecord">Save Record</button>
+   </div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp,getApps}
+ from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut}
+ from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+import {
+ getFirestore,collection,addDoc,getDocs,deleteDoc,doc,
+ updateDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBrv1ky0Br5nLb68uvdXE3o6QdzTKpIU4g",
+ authDomain:"alislamiah-ai-34202.firebaseapp.com",
+ projectId:"alislamiah-ai-34202",
+ storageBucket:"alislamiah-ai-34202.firebasestorage.app",
+ messagingSenderId:"683051452829",
+ appId:"1:683051452829:web:e96e40422c7f31e563c774",
+ measurementId:"G-LFQLND010S"
+};
+
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app);
+let currentUser=null;
+let records={customers:[],leads:[],opportunities:[],sales:[],activities:[]};
+let currentType="",editId=null;
+const $=id=>document.getElementById(id);
+
+const configs={
+ customers:{title:"Customer",fields:[
+  ["name","Full Name","text",true],["email","Email Address","email",false],
+  ["company","Company","text",false],["phone","Phone Number","tel",false]
+ ]},
+ leads:{title:"Lead",fields:[
+  ["name","Lead Name","text",true],["email","Email Address","email",false],
+  ["source","Lead Source","text",false],
+  ["status","Status","select",true,["New","Contacted","Qualified","Disqualified"]]
+ ]},
+ opportunities:{title:"Opportunity",fields:[
+  ["name","Opportunity Name","text",true],["customer","Customer","text",false],
+  ["amount","Expected Value","number",true],
+  ["stage","Stage","select",true,["Qualification","Proposal","Negotiation","Won","Lost"]]
+ ]},
+ sales:{title:"Sale",fields:[
+  ["name","Sale / Product","text",true],["customer","Customer","text",true],
+  ["amount","Amount","number",true],["date","Sale Date","date",true]
+ ]},
+ activities:{title:"Activity",fields:[
+  ["name","Activity Title","text",true],
+  ["type","Activity Type","select",true,["Call","Meeting","Email","Task"]],
+  ["date","Due Date","date",true],
+  ["status","Status","select",true,["Pending","In Progress","Completed"]]
+ ]}
+};
+
+function notify(t){
+ $("toast").textContent=t;$("toast").style.display="block";
+ setTimeout(()=>$("toast").style.display="none",2600);
+}
+function money(n){return Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2})}
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function userCollection(type){
+ return collection(db,"users",currentUser.uid,"sales",type,"records");
+}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name)?.classList.add("active");
+ document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("sidebar").classList.remove("open");
+}
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+
+async function loadAll(){
+ for(const type of Object.keys(records)){
+  const snap=await getDocs(userCollection(type));
+  records[type]=snap.docs.map(d=>({id:d.id,...d.data()}));
+ }
+ renderAll();
+}
+function renderTable(type){
+ const body=$("table-"+type);
+ if(!body)return;
+ const search=($("filter-"+type)?.value||"").toLowerCase();
+ const rows=records[type].filter(r=>Object.values(r).some(v=>String(v??"").toLowerCase().includes(search)));
+ if(!rows.length){body.innerHTML=`<tr><td colspan="6" class="empty">No records found</td></tr>`;return;}
+ body.innerHTML=rows.map(r=>{
+  let cells=[];
+  if(type==="customers")cells=[r.name,r.email,r.company,r.phone];
+  if(type==="leads")cells=[r.name,r.email,r.source,r.status];
+  if(type==="opportunities")cells=[r.name,r.customer,money(r.amount),r.stage];
+  if(type==="sales")cells=[r.name,r.customer,money(r.amount),r.date];
+  if(type==="activities")cells=[r.name,r.type,r.date,r.status];
+  return `<tr>${cells.map(x=>`<td>${safe(x)}</td>`).join("")}
+   <td><button class="secondary" data-edit="${safe(type)}" data-id="${safe(r.id)}">Edit</button>
+   <button class="secondary" data-delete="${safe(type)}" data-id="${safe(r.id)}">Delete</button></td></tr>`;
+ }).join("");
+}
+function renderChart(target,data){
+ const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const values=Array(12).fill(0);
+ data.forEach(s=>{
+  const d=new Date((s.date||"")+"T12:00:00");
+  if(!isNaN(d.getTime()))values[d.getMonth()]+=Number(s.amount||0);
+ });
+ const max=Math.max(...values,1);
+ $(target).innerHTML=values.map((v,i)=>`<div class="barwrap"><div class="bar" style="height:${Math.max(3,v/max*85)}%"></div><div class="barlabel">${months[i]}</div></div>`).join("");
+}
+function renderAll(){
+ const c=records.customers.length,l=records.leads.length;
+ const o=records.opportunities.filter(x=>!["Won","Lost"].includes(x.stage)).length;
+ const revenue=records.sales.reduce((s,x)=>s+Number(x.amount||0),0);
+ $("statCustomers").textContent=c;
+ $("statLeads").textContent=l;
+ $("statOpp").textContent=o;
+ $("statRevenue").textContent=money(revenue);
+ $("reportRevenue").textContent=money(revenue);
+ $("reportDeals").textContent=records.sales.length;
+ $("reportAverage").textContent=money(records.sales.length?revenue/records.sales.length:0);
+ $("reportConversion").textContent=(l?Math.round(records.sales.length/l*100):0)+"%";
+ renderChart("chart",records.sales);
+ renderChart(""reportChart",records.sales);
+
+ // Recent activities
+ const recent=records.activities
+  .slice()
+  .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))
+  .slice(0,5);
+
+ $("recentActivities").innerHTML=recent.length
+  ?recent.map(a=>`
+   <div class="activity">
+    <span class="dot"></span>
+    <div>
+     <strong>${safe(a.name)}</strong>
+     <small>${safe(a.type)} · ${safe(a.date)} · ${safe(a.status)}</small>
+    </div>
+   </div>
+  `).join("")
+  :'<div class="empty">No activities yet</div>';
+
+ // Recent customers
+ const recentCustomers=records.customers.slice(0,5);
+
+ $("recentCustomers").innerHTML=recentCustomers.length
+  ?recentCustomers.map(c=>`
+   <tr>
+    <td>${safe(c.name)}</td>
+    <td>${safe(c.email)}</td>
+    <td>${safe(c.company)}</td>
+    <td>${safe(c.phone)}</td>
+   </tr>
+  `).join("")
+  :'<tr><td colspan="4" class="empty">No customers yet</td></tr>';
+
+ // Render all management tables
+ Object.keys(records).forEach(renderTable);
+}
+
+function openModal(type,id=null){
+ currentType=type;
+ editId=id;
+
+ const config=configs[type];
+ if(!config)return;
+
+ const existing=id
+  ?records[type].find(r=>r.id===id)
+  :null;
+
+ $("modalTitle").textContent=(existing?"Edit ":"New ")+config.title;
+ $("formMessage").textContent="";
+
+ $("formFields").innerHTML=config.fields.map(field=>{
+  const [key,label,inputType,required,options]=field;
+  const value=existing?.[key]??"";
+
+  if(inputType==="select"){
+   return `
+    <label>${label}${required?" *":""}</label>
+    <select name="${key}" ${required?"required":""}>
+     <option value="">Select ${label}</option>
+     ${options.map(option=>`
+      <option value="${safe(option)}" ${value===option?"selected":""}>
+       ${safe(option)}
+      </option>
+     `).join("")}
+    </select>
+   `;
+  }
+
+  return `
+   <label>${label}${required?" *":""}</label>
+   <input
+    name="${key}"
+    type="${inputType}"
+    value="${safe(value)}"
+    ${required?"required":""}
+    ${inputType==="number"?'min="0" step="0.01"':""}
+   >
+  `;
+ }).join("");
+
+ $("modal").classList.add("show");
+}
+
+function closeModal(){
+ $("modal").classList.remove("show");
+ $("recordForm").reset();
+ currentType="";
+ editId=null;
+}
+
+$("cancelModal").onclick=closeModal;
+
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal"))closeModal();
+});
+
+document.querySelectorAll("[data-add]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  openModal(button.dataset.add);
+ });
+});
+
+$("quickAdd").onclick=()=>{
+ openModal("customers");
+};
+
+$("recordForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!currentUser||!currentType)return;
+
+ const button=$("saveRecord");
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ try{
+  const formData=new FormData(e.currentTarget);
+  const data={};
+
+  configs[currentType].fields.forEach(field=>{
+   const key=field[0];
+   let value=formData.get(key);
+
+   if(field[2]==="number"){
+    value=Number(value||0);
+   }else{
+    value=String(value||"").trim();
+   }
+
+   data[key]=value;
+  });
+
+  data.updatedAt=serverTimestamp();
+
+  if(editId){
+   const recordRef=doc(
+    db,
+    "users",
+    currentUser.uid,
+    "sales",
+    currentType,
+    "records",
+    editId
+   );
+
+   await updateDoc(recordRef,data);
+   notify("Record updated successfully");
+  }else{
+   data.createdAt=serverTimestamp();
+
+   await addDoc(userCollection(currentType),data);
+   notify("Record added successfully");
+  }
+
+  closeModal();
+  await loadAll();
+
+ }catch(error){
+  console.error(error);
+  $("formMessage").textContent=error.message||"Could not save record";
+ }finally{
+  button.disabled=false;
+  button.textContent="Save Record";
+ }
+});
+
+// Edit and delete actions
+document.addEventListener("click",async e=>{
+ const editButton=e.target.closest("[data-edit]");
+ const deleteButton=e.target.closest("[data-delete]");
+
+ if(editButton){
+  openModal(editButton.dataset.edit,editButton.dataset.id);
+ }
+
+ if(deleteButton){
+  const type=deleteButton.dataset.delete;
+  const id=deleteButton.dataset.id;
+
+  if(!confirm("Are you sure you want to delete this record?"))return;
+
+  try{
+   await deleteDoc(doc(
+    db,
+    "users",
+    currentUser.uid,
+    "sales",
+    type,
+    "records",
+    id
+   ));
+
+   notify("Record deleted successfully");
+   await loadAll();
+
+  }catch(error){
+   console.error(error);
+   notify("Unable to delete record");
+  }
+ }
+});
+
+// Search filters
+Object.keys(records).forEach(type=>{
+ const input=$("filter-"+type);
+
+ if(input){
+  input.addEventListener("input",()=>{
+   renderTable(type);
+  });
+ }
+});
+
+// Global search
+$("globalSearch").addEventListener("input",e=>{
+ const query=e.target.value.trim().toLowerCase();
+
+ if(!query)return;
+
+ const types=Object.keys(records);
+
+ const matchingType=types.find(type=>
+  records[type].some(record=>
+   Object.values(record).some(value=>
+    String(value??"").toLowerCase().includes(query)
+   )
+  )
+ );
+
+ if(matchingType){
+  showPage(matchingType);
+
+  const filter=$("filter-"+matchingType);
+
+  if(filter){
+   filter.value=query;
+   renderTable(matchingType);
+  }
+ }
+});
+
+// Sign out
+async function logout(){
+ try{
+  await signOut(auth);
+  location.replace("signin.html");
+ }catch(error){
+  console.error(error);
+  notify("Sign out failed");
+ }
+}
+
+$("logoutBtn").onclick=logout;
+$("settingsLogout").onclick=logout;
+
+// Account settings
+function renderUser(user){
+ const email=user.email||"";
+ const name=user.displayName||email.split("@")[0]||"User";
+
+ $("userEmail").textContent=email;
+ $("avatar").textContent=name.charAt(0).toUpperCase();
+
+ $("settingName").textContent=name;
+ $("settingEmail").textContent=email;
+ $("settingUid").textContent=user.uid;
+}
+
+// Firebase authentication
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("signin.html");
+  return;
+ }
+
+ currentUser=user;
+ renderUser(user);
+
+ try{
+  await loadAll();
+ }catch(error){
+  console.error("Firestore loading error:",error);
+  notify("Could not load your sales data. Check Firestore rules.");
+ }
+});
+
+// Initial state
+showPage("dashboard");
+</script>
+</body>
+</html>
